@@ -2,11 +2,12 @@ import express from "express";
 import "dotenv/config";
 import cors from "cors";
 import { connectDB } from "./lib/db.js";
+import clerkWebhook from "./webhooks/clerk.webhook.js";
 import User from "./models/user.model.js";
 import { clerkMiddleware } from "@clerk/express";
 import path from "path";
 import fs from "fs";
-
+import job from "./lib/cron.js";
 const app = express();
 // Server
 const PORT = process.env.PORT || 3000;
@@ -14,7 +15,12 @@ const FRONTEND_URL = process.env.FRONTEND_URL;
 
 const publicDir = path.join(process.cwd(), "public");
 // Middlewares
-
+// it's important that you don't parse the webhook event data(POST req), it should be in the raw format
+app.use(
+  "/api/webhooks/clerk",
+  express.raw({ type: "application/json" }),
+  clerkWebhook,
+);
 app.use(express.json()); //tells Express to parse incoming JSON data from HTTP requests and put the parsed data into req.body.Without express.json() req.body will generally be undefined
 app.use(cors({ origin: FRONTEND_URL, credentials: true }));
 app.use(clerkMiddleware());
@@ -37,4 +43,5 @@ if (fs.existsSync(publicDir)) {
 app.listen(PORT, () => {
   connectDB();
   console.log(`Server running on port ${PORT}`);
+  if (process.env.NODE_ENV === "production") job.start();
 });
