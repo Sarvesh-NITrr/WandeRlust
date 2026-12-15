@@ -2,7 +2,7 @@ import { Routes, Route, BrowserRouter } from "react-router-dom";
 import AllListingsPage from "./pages/AllListingsPage";
 import NewListingPage from "./pages/NewListingPage";
 import ShowListingPage from "./pages/ShowListingPage";
-import EditListingPage from "./pages/EditListingPage";
+import EditListingForm from "./components/listing/EditListingForm";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AuthPage from "./pages/AuthPage";
@@ -20,7 +20,7 @@ export default function App() {
           {/* Protected Routes (Logged-in users only) */}
           <Route element={<ProtectedRoute />}>
             <Route path="/new" element={<ListingForm />} />
-            <Route path="/:id/edit" element={<EditListingPage />} />
+            <Route path="/:id/edit" element={<EditListingForm />} />
           </Route>
         </Route>
       </Routes>
