@@ -1,0 +1,43 @@
+footer {
+  margin-top: auto; /* Pushes footer to the bottom when inside a flex column container */
+  width: 100%;
+}
+
+.f-info {
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
+  text-align: center;
+}
+
+.f-info-social,
+.f-info-name,
+.f-info-links {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-info-social i {
+  font-size: 1.2rem;
+  margin-right: 0.5rem;
+  color: #222222;
+}
+
+.f-info-name {
+  color: #222222;
+}
+
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+  margin-right: 0.5rem;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}

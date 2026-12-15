@@ -1,17 +1,17 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 const { Schema } = mongoose;
-const Review = require("./review.model.js");
+import Review from "./review.model.js";
 
 const listingSchema = new Schema({
   title: { type: String, required: true },
   description: String,
   image: {
-    url: String,
-    filename: String,
+    url: { type: String, required: true },
+    fileId: { type: String, required: true },
   },
   price: { type: Number, required: true },
-  location: String,
-  country: String,
+  location: { type: String, required: true },
+  country: { type: String, required: true },
   owner: {
     type: Schema.Types.ObjectId,
     ref: "User",
@@ -22,25 +22,14 @@ const listingSchema = new Schema({
       ref: "Review",
     },
   ],
-  geometry: {
-    type: {
-      type: String,
-      enum: ["Point"],
-      required: true,
-    },
-    coordinates: {
-      type: [Number],
-      required: true,
-    },
-  },
 });
 
-listingSchema.post("findOneAndDelete", async (listing) => {
-  if (listing) {
-    await Review.deleteMany({ _id: { $in: listing.reviews } });
-  }
-});
+// listingSchema.post("findOneAndDelete", async (listing) => {
+//   if (listing) {
+//     await Review.deleteMany({ _id: { $in: listing.reviews } });
+//   }
+// });
 
 const Listing = mongoose.model("Listing", listingSchema);
 
-module.exports = Listing;
+export default Listing;

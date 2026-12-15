@@ -1,20 +1,29 @@
-import "./App.css";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
-
-function App() {
+import { Routes, Route, BrowserRouter } from "react-router-dom";
+import AllListingsPage from "./pages/AllListingsPage";
+import NewListingPage from "./pages/NewListingPage";
+import ShowListingPage from "./pages/ShowListingPage";
+import EditListingPage from "./pages/EditListingPage";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AuthPage from "./pages/AuthPage";
+import ListingForm from "./components/listing/ListingForm";
+export default function App() {
   return (
-    <>
-      <header>
-        <Show when="signed-out">
-          <SignInButton mode="modal" />
-          <SignUpButton mode="modal" />
-        </Show>
-        <Show when="signed-in">
-          <UserButton />
-        </Show>
-      </header>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/auth" element={<AuthPage />} />
+        <Route element={<Layout />}>
+          {/* Public Routes */}
+          <Route path="/" element={<AllListingsPage />} />
+          <Route path="/:id" element={<ShowListingPage />} />
+
+          {/* Protected Routes (Logged-in users only) */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/new" element={<ListingForm />} />
+            <Route path="/:id/edit" element={<EditListingPage />} />
+          </Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
